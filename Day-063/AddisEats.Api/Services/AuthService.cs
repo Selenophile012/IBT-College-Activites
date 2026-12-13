@@ -49,7 +49,7 @@ public class AuthService : IAuthService
                 Id = _nextUserId++,
                 FullName = request.FullName.Trim(),
                 PhoneNumber = normalizedPhone,
-                Role = UserRole.Customer
+                Role = UserRole.Customer 
             };
 
             user.PasswordHash = _passwordHasher.HashPassword(user, request.Password);

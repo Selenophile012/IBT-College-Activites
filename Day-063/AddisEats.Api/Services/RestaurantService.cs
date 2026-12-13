@@ -46,7 +46,7 @@ public PagedResponse<RestaurantDto> Search(RestaurantQuery query)
 public Result<PagedResponse<MenuItemDto>> GetMenuByRestaurantId(int id, int page = 1, int limit = DefaultLimit)
 {
     var restaurant = _restaurants.FirstOrDefault(r => r.Id == id);
-
+    
     if (restaurant is null)
     {
         return Result<PagedResponse<MenuItemDto>>.Failure(new Error(
